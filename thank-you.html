@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="top-box">
+      <h1>Thank You</h1>
+      <p class="main-text">Your form has been submitted successfully.</p>
+    </div>
+
+    <div class="summary-box" id="thankYouData"></div>
+
+    <div class="button-box">
+      <a href="index.html" style="text-decoration: none; width: 100%;">
+        <button type="button" style="width: 100%;">Back to Form</button>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const savedData = localStorage.getItem("multiStepSubmittedData");
+    const thankYouData = document.getElementById("thankYouData");
+
+    if (savedData) {
+      const data = JSON.parse(savedData);
+      let html = "";
+
+      html += "<div class='summary-item'><strong>Full Name:</strong> " + (data.fullName || "") + "</div>";
+      html += "<div class='summary-item'><strong>Email:</strong> " + (data.email || "") + "</div>";
+      html += "<div class='summary-item'><strong>Country:</strong> " + (data.country || "") + "</div>";
+      html += "<div class='summary-item'><strong>Category:</strong> " + (data.category || "") + "</div>";
+
+      if (data.category === "Fully Funded") {
+        html += "<div class='summary-item'><strong>Motivation:</strong> " + (data.motivation || "") + "</div>";
+      }
+
+      if (data.category === "Invitation Letter") {
+        html += "<div class='summary-item'><strong>Passport Number:</strong> " + (data.passportNumber || "") + "</div>";
+        html += "<div class='summary-item'><strong>Purpose of travel:</strong> " + (data.purposeOfTravel || "") + "</div>";
+      }
+
+      if (data.category === "Self-Funded") {
+        html += "<div class='summary-item'><strong>Budget confirmation:</strong> " + (data.budgetConfirmed ? "Yes" : "No") + "</div>";
+      }
+
+      thankYouData.innerHTML = html;
+    } else {
+      thankYouData.innerHTML = "<div class='summary-item'>No submitted data found.</div>";
+    }
+  </script>
+</body>
+</html>
